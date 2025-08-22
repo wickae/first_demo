@@ -1,0 +1,213 @@
+<template>
+  <div class="app-container">
+    <div class="purchase-modal">
+      <!-- 标题 -->
+      <div class="modal-header">
+        <h2 class="modal-title">选择购买组件</h2>
+      </div>
+
+      <!-- 选项网格 -->
+      <div class="options-grid">
+        <div
+          v-for="option in purchaseOptions"
+          :key="option.id"
+          class="option-card"
+          @click="selectOption(option)"
+        >
+          <!-- 折扣标签 -->
+          <div class="discount-tag" v-if="option.discount">
+            {{ option.discount }}
+          </div>
+
+          <!-- 图标占位符 -->
+          <div class="icon-placeholder">
+            <div class="icon-content">
+              <!-- 这里后续可以添加具体的图标 -->
+              <div class="placeholder-icon">🎁</div>
+            </div>
+          </div>
+
+          <!-- 价格按钮 -->
+          <div class="price-button">
+            {{ option.price }}
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部提示 -->
+      <div class="modal-footer">
+        <p class="footer-text">6个组件=重复购买*1</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from "vue";
+
+interface PurchaseOption {
+  id: number;
+  price: string;
+  discount?: string;
+}
+
+const purchaseOptions = ref<PurchaseOption[]>([
+  { id: 1, price: "1元" },
+  { id: 2, price: "10元", discount: "10%" },
+  { id: 3, price: "100元", discount: "100%" },
+  { id: 4, price: "300元", discount: "300%" },
+  { id: 5, price: "500元", discount: "500%" },
+  { id: 6, price: "1000元", discount: "1000%" },
+]);
+
+const selectOption = (option: PurchaseOption) => {
+  console.log("选择了选项:", option);
+  // 这里后续可以添加选择逻辑
+};
+</script>
+
+<style scoped>
+.app-container {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: "Microsoft YaHei", sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.purchase-modal {
+  background: #2c3e50;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 2px solid #34495e;
+  width: 1080px;
+  height: 2559px;
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.modal-title {
+  color: #ecf0f1;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 34px;
+  width: 473px;
+  height: 668px;
+}
+
+.option-card {
+  background: #34495e;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid #4a5f7a;
+  position: relative;
+  overflow: hidden;
+}
+
+.option-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  border-color: #f39c12;
+}
+
+.discount-tag {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #f39c12;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 0 12px 0 12px;
+  font-size: 12px;
+  font-weight: bold;
+  transform: rotate(15deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.icon-placeholder {
+  margin-bottom: 15px;
+}
+
+.icon-content {
+  background: #ecf0f1;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 0 auto;
+  width: 80px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.placeholder-icon {
+  font-size: 24px;
+}
+
+.price-button {
+  background: #e67e22;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3);
+  transition: all 0.3s ease;
+}
+
+.option-card:hover .price-button {
+  background: #f39c12;
+  transform: scale(1.05);
+}
+
+.modal-footer {
+  text-align: center;
+  border-top: 1px solid #4a5f7a;
+  padding-top: 20px;
+}
+
+.footer-text {
+  color: #bdc3c7;
+  font-size: 14px;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .purchase-modal {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .options-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+  }
+}
+</style>
